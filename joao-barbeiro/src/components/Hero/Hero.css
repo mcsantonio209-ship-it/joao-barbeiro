@@ -288,6 +288,9 @@
   .hero-actions {
     bottom: 6vh;
   }
+  .scroll-indicator {
+    display: none;
+  }
 }
 
 @media (max-height: 700px) {
