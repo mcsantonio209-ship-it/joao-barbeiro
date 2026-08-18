@@ -1,0 +1,304 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--navbar-height);
+}
+
+.hero-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/modern_barbershop_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(5, 5, 5, 0.4) 0%, rgba(5, 5, 5, 0.8) 60%, rgba(0, 0, 0, 0.95) 100%);
+  z-index: 0;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(100svh - var(--navbar-height));
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 4vh;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.hero-badge .dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.hero-title {
+  font-family: 'Oswald', 'Inter', sans-serif; 
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: #fff;
+  text-transform: uppercase;
+  transform: scaleY(1.1); 
+}
+
+.hero-title .highlight {
+  color: var(--color-primary);
+}
+
+.hero-subtitle {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: #bbb;
+  max-width: 500px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.joao-image {
+  height: 100%;
+  max-height: 70vh;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.7));
+  transform: translateY(-10vh); /* Levanta o João para revelar bem a cadeira */
+}
+
+.chair-base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 35%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(5,5,5, 0.95) 40%, rgba(0,0,0, 1) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Actions Wrapper - Spans full width and centers children perfectly */
+.hero-actions {
+  position: absolute;
+  bottom: 4vh; /* Pin to bottom */
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 4;
+}
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--color-primary);
+  color: #0A0A0A;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 18px 40px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(254, 200, 64, 0.25);
+  width: calc(100% - 40px);
+  max-width: 350px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 auto;
+}
+
+.primary-btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(254, 200, 64, 0.35);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+  scale: 0.98;
+}
+
+.course-link {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.course-link .arrow {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  line-height: 0;
+}
+
+.course-link:hover {
+  color: #fff;
+}
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.mouse-icon {
+  width: 22px;
+  height: 36px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.wheel {
+  width: 4px;
+  height: 6px;
+  background-color: var(--color-text-muted);
+  border-radius: 2px;
+  margin-top: 6px;
+  animation: scrollWheel 1.5s infinite ease-in-out;
+}
+
+.scroll-arrow {
+  animation: scrollArrowAnim 1.5s infinite ease-in-out;
+}
+
+@keyframes scrollWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+@keyframes scrollArrowAnim {
+  0% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(3px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0.5; }
+}
+
+/* Animations */
+.animate-2 { opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+.animate-3 { opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+.animate-4 { opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+.animate-5 { opacity: 0; animation: joaoReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.8s; }
+.animate-6 { opacity: 0; animation: fadeUp 0.8s ease forwards 1s; }
+.animate-7 { opacity: 0; animation: fadeIn 1s ease forwards 1.2s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes joaoReveal {
+  from { opacity: 0; filter: blur(5px); } 
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (min-width: 1024px) {
+  .hero-content {
+    margin-top: 6vh;
+  }
+  .joao-image {
+    max-height: 75vh;
+  }
+  .hero-actions {
+    bottom: 5vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+  }
+  .joao-image {
+    max-height: 55vh;
+    transform: translateY(-12vh);
+  }
+  .hero-actions {
+    bottom: 6vh;
+  }
+}
+
+@media (max-height: 700px) {
+  .hero-content {
+    margin-top: 2vh;
+  }
+  .joao-image {
+    max-height: 55vh;
+    transform: translateY(-14vh);
+  }
+  .hero-actions {
+    bottom: 4vh;
+  }
+}

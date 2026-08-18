@@ -1,0 +1,390 @@
+.course {
+  position: relative;
+  background-color: #0b0b0b;
+  background-image: radial-gradient(circle at 50% 0%, rgba(20, 20, 20, 1) 0%, rgba(11, 11, 11, 1) 100%);
+  color: var(--color-text);
+  padding: 100px 20px;
+  min-height: 100vh;
+  z-index: 2;
+}
+
+/* Subtle transition from Hero to Course */
+.course::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, #0b0b0b);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.course-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header */
+.course-header {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.course-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.course-badge .dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.course-title {
+  font-family: 'Oswald', 'Inter', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  color: #fff;
+  transform: scaleY(1.1);
+}
+
+.course-title .highlight {
+  color: var(--color-primary);
+}
+
+.course-subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: #bbb;
+  max-width: 650px;
+  line-height: 1.6;
+}
+
+.course-main-btn {
+  margin-top: 32px;
+}
+
+/* Topics */
+.course-topics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 0 10px;
+}
+
+.topic-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 24px;
+}
+
+.topic-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.topic-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topic-num {
+  color: var(--color-primary);
+  font-family: 'Oswald', 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.topic-text {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  padding-left: 40px;
+}
+
+@media (min-width: 768px) {
+  .course-topics {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 32px;
+  }
+  .topic-item {
+    border-bottom: none;
+    padding-bottom: 0;
+    position: relative;
+  }
+  .topic-item::after {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .topic-item:nth-last-child(-n+2)::after {
+    display: none;
+  }
+}
+
+/* Gallery */
+.course-gallery-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.gallery-header {
+  text-align: center;
+}
+
+.gallery-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.gallery-subtitle {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+}
+
+.gallery-grid {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gallery-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-item {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  min-width: 85vw;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.placeholder-content {
+  color: #555;
+  font-family: monospace;
+  font-size: 1rem;
+  z-index: 2;
+}
+
+.gallery-side-photos {
+  display: flex;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .gallery-grid {
+    overflow-x: visible;
+    scroll-snap-type: none;
+    min-width: 0;
+    gap: 20px;
+  }
+
+  .gallery-item {
+    min-width: 0;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+  }
+
+  .gallery-item:hover::after {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .main-photo {
+    flex: 2;
+    height: 420px;
+  }
+
+  .gallery-side-photos {
+    flex: 1;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .side-photo {
+    height: 200px;
+    width: 100%;
+  }
+}
+
+/* Training for Barbershops */
+.course-training {
+  background: #111;
+  border: 1px solid rgba(254, 200, 64, 0.1);
+  border-radius: 16px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.training-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.training-title {
+  font-family: 'Oswald', 'Inter', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 900;
+  color: #fff;
+  transform: scaleY(1.1);
+  letter-spacing: 0.02em;
+}
+
+.training-text {
+  color: #bbb;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.training-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+.training-btn:hover {
+  background-color: rgba(254, 200, 64, 0.1);
+}
+
+.training-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.benefit-bullet {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.benefit-info h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.benefit-info p {
+  font-size: 0.95rem;
+  color: #a0a0a0;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .course-training {
+    flex-direction: row;
+    padding: 50px 40px;
+    align-items: center;
+    gap: 60px;
+  }
+  
+  .training-content {
+    flex: 1;
+  }
+  
+  .training-benefits {
+    flex: 1;
+  }
+}
